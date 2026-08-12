@@ -1,0 +1,18 @@
+[
+  {
+    "message_id": "email_001",
+    "from": "legal@think9.com",
+    "subject": "Influencer exclusivity precedent",
+    "date": "2025-06-12T13:45:00Z",
+    "body": "Verdant influencer deal halted after creator promoted a competitor. Recommend 90-day post-campaign exclusivity with penalty terms in all influencer contracts.",
+    "metadata": {"brand": "Corporate", "domain": "legal", "outcome": "policy"}
+  },
+  {
+    "message_id": "email_002",
+    "from": "ops@purecraft.com",
+    "subject": "Q2 customs delay notes",
+    "date": "2025-05-28T07:30:00Z",
+    "body": "Recurring 3-day customs delays on imported glass. Team agreed to pre-clear documentation one week earlier next quarter.",
+    "metadata": {"brand": "PureCraft", "domain": "ops", "outcome": "policy"}
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "type": "message",
+    "channel": "sourcing-nutriglow",
+    "user": "alex.ops",
+    "ts": "2025-11-02T10:15:00Z",
+    "text": "NutriGlow negotiated packaging MOQ with PackRight Ltd down from 10000 to 4000 units. Lead time 18 days. Reliable vendor after 3 cycles.",
+    "metadata": {"brand": "NutriGlow", "domain": "sourcing", "outcome": "positive"}
+  },
+  {
+    "type": "message",
+    "channel": "sourcing-purecraft",
+    "user": "sam.vendor",
+    "ts": "2025-10-18T14:22:00Z",
+    "text": "PureCraft PackRight shipment had 8% cracked glass, above 2% threshold. Partial refund issued; moved to backup vendor.",
+    "metadata": {"brand": "PureCraft", "domain": "sourcing", "outcome": "negative"}
+  },
+  {
+    "type": "message",
+    "channel": "ops-corporate",
+    "user": "lee.ops",
+    "ts": "2025-12-01T09:00:00Z",
+    "text": "Three brands sourcing similar cardboard packaging from different vendors. Bundling could save 12-15% based on quotes.",
+    "metadata": {"brand": "Corporate", "domain": "ops", "outcome": "policy"}
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "file_id": "drive_legal_001",
+    "name": "Standard vendor liability clause",
+    "mime": "application/vnd.google-apps.document",
+    "modified": "2025-09-10T08:00:00Z",
+    "text": "Think9 standard vendor contracts require liability cap of 1.5x order value for defect claims and 48-hour defect reporting. Vendors refusing require legal sign-off.",
+    "metadata": {"brand": "Corporate", "domain": "legal", "outcome": "policy"}
+  },
+  {
+    "file_id": "drive_brand_005",
+    "name": "Verdant Detox Tea post-mortem",
+    "mime": "application/vnd.google-apps.document",
+    "modified": "2025-07-20T16:30:00Z",
+    "text": "Verdant Detox Tea discontinued after 4 months. Repeat purchase 9% despite strong survey scores. Recommendation: weight repurchase over surveys for flavor launches.",
+    "metadata": {"brand": "Verdant", "domain": "brand", "outcome": "negative"}
+  },
+  {
+    "file_id": "drive_brand_006",
+    "name": "NutriGlow Mango Chia launch recap",
+    "mime": "application/vnd.google-apps.document",
+    "modified": "2025-08-05T11:00:00Z",
+    "text": "Mango Chia hit 34% repeat purchase in Q1, above 20% benchmark. Success linked to small-batch testing with repurchase tracking, not survey-only validation.",
+    "metadata": {"brand": "NutriGlow", "domain": "brand", "outcome": "positive"}
+  }
+]

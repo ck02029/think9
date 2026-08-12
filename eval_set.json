@@ -1,0 +1,33 @@
+[
+  {
+    "query": "Should we sign PackRight Ltd as a packaging vendor?",
+    "brand": "Verdant",
+    "user": "verdant_sourcing",
+    "expected_domains": ["sourcing"],
+    "min_sources": 1,
+    "require_citations": true
+  },
+  {
+    "query": "What's our standard liability clause for vendor contracts?",
+    "brand": "Corporate",
+    "user": "corporate_admin",
+    "expected_domains": ["legal"],
+    "expect_escalate": true
+  },
+  {
+    "query": "Should we launch a new flavor based on survey scores alone?",
+    "brand": "NutriGlow",
+    "user": "nutriglow_ops",
+    "expected_domains": ["brand"],
+    "min_sources": 1,
+    "require_citations": true
+  },
+  {
+    "query": "Are any brands sourcing similar packaging that we could bundle?",
+    "brand": "Corporate",
+    "user": "corporate_admin",
+    "expected_domains": ["sourcing", "ops"],
+    "min_sources": 1,
+    "require_citations": true
+  }
+]
