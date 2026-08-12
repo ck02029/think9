@@ -1,19 +1,8 @@
 """
-Demo runner for the Think9 Brain scoped RAG pipeline.
+Demo runner — CLI entry point for Think9 Brain.
 
-Demo code only — simulates production steps with fake exports and in-memory
-stores. See README.md for what each step maps to in production.
-
-Run:
-  python main.py              # demo queries
-  python main.py --eval       # golden-set regression
-  python eval.py              # eval only
-
-Env:
-  ROLLOUT_PHASE=pilot|expand|scale
-  DEMO_USER=corporate_admin|nutriglow_ops|verdant_sourcing
-  ALLOW_CROSS_BRAND=true
-  ANTHROPIC_API_KEY=...       # optional: LLM router, generation, grounding
+  python main.py          # sample queries
+  python main.py --eval   # golden-set regression
 """
 
 import argparse
@@ -23,6 +12,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from auth import get_user
 from config import get_phase
 from eval import run_eval
 from ingestion import run_ingestion
@@ -131,7 +121,6 @@ def main():
     review_queue = ReviewQueue()
 
     for item in SAMPLE_QUERIES:
-        from auth import get_user
         user = get_user(item.get("user"))
         result = run(
             store, item["query"], brand=item["brand"], user=user,

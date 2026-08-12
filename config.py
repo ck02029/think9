@@ -1,9 +1,23 @@
 """
 Rollout phase configuration (demo).
 
-Set ROLLOUT_PHASE=pilot|expand|scale in the environment.
-Each phase turns on more production-style behavior while staying demo-only.
+Set ROLLOUT_PHASE=pilot|expand in the environment.
 """
+
+DOMAIN_KEYWORDS = {
+    "sourcing": ["vendor", "supplier", "moq", "packaging", "quote", "lead time", "sourcing", "packright"],
+    "legal": ["contract", "liability", "clause", "compliance", "legal", "dispute", "exclusivity"],
+    "brand": ["sku", "flavor", "launch", "campaign", "repeat purchase", "discontinu", "survey"],
+    "ops": ["customs", "delay", "process", "meeting", "sync", "bundl"],
+}
+
+
+def infer_domain(text: str) -> str:
+    t = text.lower()
+    scores = {d: sum(1 for kw in kws if kw in t) for d, kws in DOMAIN_KEYWORDS.items()}
+    best = max(scores, key=scores.get)
+    return best if scores[best] > 0 else "ops"
+
 
 PHASES = {
     "pilot": {
@@ -16,14 +30,6 @@ PHASES = {
     },
     "expand": {
         "label": "Expand — all domains, LLM router, selective review",
-        "domains": ["sourcing", "legal", "brand", "ops"],
-        "router": "llm",
-        "require_human_review": False,
-        "llm_grounding": True,
-        "auth_enforced": True,
-    },
-    "scale": {
-        "label": "Scale — full demo stack + monitoring + eval",
         "domains": ["sourcing", "legal", "brand", "ops"],
         "router": "llm",
         "require_human_review": False,

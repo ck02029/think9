@@ -1,8 +1,6 @@
-scikit-learn
 anthropic
 chromadb
 sentence-transformers
 fastapi
 uvicorn[standard]
 python-dotenv
-pydantic

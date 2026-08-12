@@ -1,8 +1,7 @@
 """
-HTTP API for Think9 Brain — query and ingestion endpoints with auth middleware.
+HTTP API — query and ingestion with auth middleware.
 """
 
-import os
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -91,7 +90,7 @@ class IngestResponse(BaseModel):
 
 @app.get("/health")
 def health():
-    phase_name, phase = get_phase()
+    phase_name, _ = get_phase()
     store = get_store()
     return {
         "status": "ok",

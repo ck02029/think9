@@ -133,7 +133,3 @@ class VectorStore:
 
     def count(self):
         return self._collection.count()
-
-    def list_source_ids(self):
-        results = self._collection.get(include=["metadatas"])
-        return sorted({m["source_id"] for m in results["metadatas"]})

@@ -5,12 +5,7 @@ Demo query router — keyword fallback with optional LLM classification.
 import json
 import os
 
-DOMAIN_KEYWORDS = {
-    "sourcing": ["vendor", "supplier", "moq", "packaging", "quote", "lead time", "sourcing", "packright"],
-    "legal": ["contract", "liability", "clause", "compliance", "legal", "dispute", "exclusivity"],
-    "brand": ["sku", "flavor", "launch", "campaign", "repeat purchase", "discontinu", "survey"],
-    "ops": ["customs", "delay", "process", "meeting", "sync", "bundl"],
-}
+from config import DOMAIN_KEYWORDS
 
 
 def _keyword_route(query, allowed_domains):

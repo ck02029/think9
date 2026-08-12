@@ -10,8 +10,6 @@ from auth import can_access_brand, filter_domains, filter_sources, get_user
 from citations import format_cited_answer, validate_citations
 from config import get_phase
 from grounding import verify_grounding
-from monitoring import Metrics
-from review_queue import ReviewQueue
 from router import route
 
 HIGH_STAKES_DOMAINS = {"legal"}
@@ -58,14 +56,14 @@ def retrieve(store, query, brand, domains, user):
     return sorted(seen.values(), key=lambda x: x["score"], reverse=True)[:4]
 
 
-def _extractive_draft(query, sources):
+def _extractive_draft(sources):
     return format_cited_answer(sources)
 
 
 def _llm_draft(query, sources):
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
-        return _extractive_draft(query, sources)
+        return _extractive_draft(sources)
 
     try:
         import anthropic
@@ -90,10 +88,10 @@ def _llm_draft(query, sources):
         draft = resp.content[0].text
         valid, _, _ = validate_citations(draft, sources)
         if not valid:
-            return _extractive_draft(query, sources)
+            return _extractive_draft(sources)
         return draft
     except Exception as e:
-        return _extractive_draft(query, sources) + f"\n[LLM fallback: {e}]"
+        return _extractive_draft(sources) + f"\n[LLM fallback: {e}]"
 
 
 def generate_answer(query, sources):

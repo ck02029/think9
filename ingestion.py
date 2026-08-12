@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 
+from config import infer_domain
 from connectors.slack import SlackExportConnector
 from retrieval import VectorStore, _stable_chunk_id
 
@@ -16,9 +17,6 @@ EXPORTS_DIR = Path(__file__).parent / "demo_exports"
 CHUNK_SIZE = 280
 
 
-# ---------------------------------------------------------------------------
-# 1. Extract
-# ---------------------------------------------------------------------------
 def extract_slack(path=None):
     return SlackExportConnector().extract(path)
 
@@ -61,9 +59,6 @@ def extract_all(slack_path=None):
     return extract_slack(slack_path) + extract_drive() + extract_email()
 
 
-# ---------------------------------------------------------------------------
-# 2. Normalize
-# ---------------------------------------------------------------------------
 def normalize(raw_docs):
     seen = set()
     normalized = []
@@ -76,24 +71,6 @@ def normalize(raw_docs):
         if text:
             normalized.append({**doc, "text": text})
     return normalized
-
-
-# ---------------------------------------------------------------------------
-# 3. Tag — stable ids derived from source_id for idempotent upsert
-# ---------------------------------------------------------------------------
-DOMAIN_KEYWORDS = {
-    "sourcing": ["vendor", "supplier", "moq", "packaging", "quote", "lead time", "packright"],
-    "legal": ["contract", "liability", "clause", "compliance", "legal", "dispute", "exclusivity"],
-    "brand": ["sku", "flavor", "launch", "campaign", "repeat purchase", "discontinu", "survey"],
-    "ops": ["customs", "delay", "process", "meeting", "sync", "bundl"],
-}
-
-
-def _infer_domain(text):
-    t = text.lower()
-    scores = {d: sum(1 for kw in kws if kw in t) for d, kws in DOMAIN_KEYWORDS.items()}
-    best = max(scores, key=scores.get)
-    return best if scores[best] > 0 else "ops"
 
 
 def _infer_outcome(text):
@@ -117,15 +94,12 @@ def tag(docs):
             "text": doc["text"],
             "date": doc["date"],
             "brand": meta.get("brand", "Corporate"),
-            "domain": meta.get("domain") or _infer_domain(doc["text"]),
+            "domain": meta.get("domain") or infer_domain(doc["text"]),
             "outcome": meta.get("outcome") or _infer_outcome(doc["text"]),
         })
     return tagged
 
 
-# ---------------------------------------------------------------------------
-# 4. Chunk
-# ---------------------------------------------------------------------------
 def chunk(docs, chunk_size=CHUNK_SIZE):
     chunks = []
     for doc in docs:
@@ -144,9 +118,6 @@ def chunk(docs, chunk_size=CHUNK_SIZE):
     return chunks
 
 
-# ---------------------------------------------------------------------------
-# 5. Index — idempotent upsert into persistent vector store
-# ---------------------------------------------------------------------------
 def index_chunks(chunks, store=None):
     store = store or VectorStore()
     stats = store.upsert(chunks)
